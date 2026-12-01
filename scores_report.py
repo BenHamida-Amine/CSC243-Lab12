@@ -17,20 +17,24 @@ except FileNotFoundError:
     
 try:
     with open('scores.txt', 'r') as file:
-
+          line = file.readline()
           res = ''
-          for line in file:
-              
-              line = line.rstrip().split(',')
-              if line[0] == 'Maya':
-                  line[1] = 88
+          while line != '':
+              row = line.rstrip().split(',')
+              line = file.readline()
+              if row == '': #if the line is blank ('\n') after strip it becomes ''
+                 continue
+              if row[0] == 'Maya':
+                  row[1] = 88
                   
-              if line[0] != 'Nour' and  isinstance(line[1], (int, str)) :
-                  if isinstance(line[1], str) and not line[1].isdecimal():
-                     continue#At the first submission it was break
+              if row[0] != 'Nour' and  isinstance(row[1], (int, str)) :
+                  if isinstance(row[1], str) and not row[1].isdecimal():
+                     continue
                   else:
 
-                      res += line[0] + ',' + str(line[1]) + '\n'
+                      res += row[0] + ',' + str(row[1]) + '\n'
+                      
+
 
 
 
